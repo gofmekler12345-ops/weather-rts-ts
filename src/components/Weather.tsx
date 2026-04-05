@@ -1,4 +1,4 @@
-import {useSelector} from "react-redux";
+
 import {useAppSelector} from "../app/hooks.ts";
 
 const Weather = () => {
@@ -9,9 +9,10 @@ const Weather = () => {
         return (
             <div className={'error'}>{message}</div>
         )
+
     } else {
         return (
-            <div className={'infoWeath'}>
+            <div className={'infoWeather'}>
                 <p>Location: {weather.country}, {weather.city}</p>
                 <p>Temp: {weather.temp}</p>
                 <p>Pressure: {weather.pressure}</p>

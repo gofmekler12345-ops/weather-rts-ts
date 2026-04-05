@@ -1,10 +1,20 @@
 import {createSlice} from "@reduxjs/toolkit";
 
+export interface WeatherInfo {
+    country: string;
+    city: string;
+    temp: number;
+    pressure: number;
+    sunset: number;
+}
+
+const initialState = {} as WeatherInfo;
+
 const weatherSlice = createSlice({
     name: 'weather',
-    initialState: {},
+    initialState,
     reducers: {
-        setWeather: (state, action) => action.payload
+        setWeather: (_state, action) => action.payload
     }
 })
 
