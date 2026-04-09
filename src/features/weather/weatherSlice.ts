@@ -1,4 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit";
+import {fetchWeather} from "../api/weatherActions.ts";
 
 export interface WeatherInfo {
     country: string;
@@ -13,10 +14,12 @@ const initialState = {} as WeatherInfo;
 const weatherSlice = createSlice({
     name: 'weather',
     initialState,
-    reducers: {
-        setWeather: (_state, action) => action.payload
+    reducers: {},
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchWeather.fulfilled, (_state, action) => action.payload)
     }
 })
 
-export const {setWeather} = weatherSlice.actions;
+
 export default weatherSlice.reducer;
